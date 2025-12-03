@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menghitung Biaya Parkir</title>
+</head>
+<body>
+    <h2>Kalkulator Biaya Parkir</h2>
+    <p>Aturan: 2 jam pertama Rp3.000 Rupiah , satu jam berikutnya dikenakan Rp1.000 Rupiah</p>
+    <hr>
+
+    <label for="JamMasuk">Jam Masuk (0-24):</label>
+    <input type="number" id="Jam Masuk" min="0" max="24" value="8">
+
+     <label for="JamKeluar">Jam Keluar (0-24):</label>
+    <input type="number" id="Jam Keluar" min="0" max="24" value="10">
+    
+    <button onclick="HitungJumlahbiayaParkir()">Jumlah Biaya Parkir</button>
+    <hr>
+
+    <h3>Hasil Perhitungan Biaya</h3>
+    <div id="hasil"></div>
+
+    <script>
+        function HitungJumlahbiayaParkir() {
+            var jamMasuk = parseInt(document.getElementById("Jam Masuk").value);
+            var jamKeluar = parseInt(document.getElementById("Jam Keluar").value);
+            var totalJamParkir;
+            var biayaParkir;
+
+
+            if (jamMasuk < 0 || jamMasuk > 24 || jamKeluar < 0 || jamKeluar > 24) {
+                document.getElementById("hasil").innerHTML = "Jam masuk dan jam keluar harus antara 0 hingga 24.";
+                return;
+            }
+
+
+            if (jamKeluar >= jamMasuk) {
+                totalJamParkir = jamKeluar - jamMasuk;
+            } else {
+                totalJamParkir = (24 - jamMasuk) + jamKeluar; 
+            }
+
+            
+            if (totalJamParkir <= 2) {
+                biayaParkir = 3000; 
+            } else {
+                biayaParkir = 3000 + (totalJamParkir - 2) * 1000; 
+            }
+
+        
+            document.getElementById("hasil").innerHTML = "Total Jam Parkir: " + totalJamParkir + " jam<br>Biaya Parkir: Rp" + biayaParkir;
+        }
+    </script>
+</body>
+</html>

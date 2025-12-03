@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menghitung Penjumlahan Dua Bilangan</title>
+</head>
+<body>
+
+    <h2>Penghitungan Penjumlahan Dua Bilangan</h2>
+    <hr>
+
+    <input type="number" id="bilangan1" onchange="HitungJumlah()" >
+
+    <div style="font-size: 25px;">+</div>
+
+    <input type="number" id="bilangan2" onchange="HitungJumlah()">
+
+    <div style="font-size: 25px;">=</div>
+
+    <input type="number" id="hasil" readonly placeholder="Hasil Penjumlahan">
+
+    <script>
+        function HitungJumlah() {
+            var bilangan1 = parseFloat(document.getElementById("bilangan1").value) || 0;
+            var bilangan2 = parseFloat(document.getElementById("bilangan2").value) || 0;
+            var jumlah = bilangan1 + bilangan2;
+            document.getElementById("hasil").value = jumlah;
+        }
+
+    </script>
+    
+</body>
+</html>
